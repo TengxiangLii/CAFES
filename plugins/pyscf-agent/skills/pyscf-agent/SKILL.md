@@ -1,6 +1,6 @@
 ---
 name: pyscf-agent
-description: Prepare, run, review and analyze PySCF calculations and Studies with CAFES on this machine (local executor). For cluster runs, CAFES informs the method choice and a standalone PySCF script goes to the cluster's own HPC agent.
+description: Prepare, execute, inspect and analyze quantum chemistry or model-Hamiltonian calculations with CAFES on its configured executor (typically local, on this machine). Use for existing Study status, active-space review, selected-case retries and checkpoint continuation. When CAFES is local-only, cluster runs go to the cluster's own HPC agent as a standalone PySCF script.
 ---
 
 # PySCF Agent
@@ -24,7 +24,8 @@ Use the user's language for discussion and explanations.
 
 ## Cluster runs
 
-CAFES never submits to clusters. To run on a cluster, settle the method with
+When CAFES is configured with the local executor, it does not submit to clusters.
+To run on a cluster then, settle the method with
 `validate_task` and the Wiki resources, optionally run a small local test with
 CAFES, then write a **standalone PySCF** script. Do not reuse CAFES's generated
 `input-generated-pyscf*.py`, because it imports `pyscf_agent`. The script must

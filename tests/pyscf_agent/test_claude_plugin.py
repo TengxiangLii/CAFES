@@ -35,8 +35,10 @@ class SkillTests(unittest.TestCase):
         text = (PLUGIN / 'skills' / 'pyscf-agent' / 'SKILL.md').read_text()
         description = text.split('---')[1]
         self.assertIn('this machine', description)
+        self.assertIn('## Cluster runs', text)
+        section = text.split('## Cluster runs')[-1].split('\n## ')[0]
         for needle in ('standalone PySCF', 'pyscf_agent', 'OMP_NUM_THREADS'):
-            self.assertIn(needle, text.split('## Cluster runs')[-1].split('\n## ')[0] if '## Cluster runs' in text else '')
+            self.assertIn(needle, section)
 
 
 if __name__ == '__main__':

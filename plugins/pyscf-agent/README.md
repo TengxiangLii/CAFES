@@ -109,8 +109,14 @@ The Codex MCP file is `.codex-mcp.json`, not `.mcp.json`: Claude Code auto-loads
 a plugin-root `.mcp.json`, which would add a duplicate, broken server. Do not
 rename it back.
 
-CAFES here runs locally only. For cluster runs, write standalone PySCF and use
-the host's own HPC tooling, since CAFES's generated scripts import `pyscf_agent`.
+When CAFES is configured local-only, cluster runs should be written as
+standalone PySCF and submitted with the host's own HPC tooling, since CAFES's
+generated scripts import `pyscf_agent`.
+
+Claude Code and Codex share the same launch config
+(`~/.config/pyscf-agent/codex-mcp.sh`), so reconfiguring one (e.g.
+`--executor remote --force`) changes the other. Set `PYSCF_AGENT_CODEX_CONFIG`
+to keep them separate.
 
 ## Open the workbench
 
