@@ -30,5 +30,14 @@ class ClaudePluginManifestTests(unittest.TestCase):
         self.assertEqual(set(codex['mcpServers']), {'pyscf-agent'})
 
 
+class SkillTests(unittest.TestCase):
+    def test_skill_is_local_only_with_cluster_handoff(self):
+        text = (PLUGIN / 'skills' / 'pyscf-agent' / 'SKILL.md').read_text()
+        description = text.split('---')[1]
+        self.assertIn('this machine', description)
+        for needle in ('standalone PySCF', 'pyscf_agent', 'OMP_NUM_THREADS'):
+            self.assertIn(needle, text.split('## Cluster runs')[-1].split('\n## ')[0] if '## Cluster runs' in text else '')
+
+
 if __name__ == '__main__':
     unittest.main()

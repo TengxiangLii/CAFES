@@ -1,6 +1,6 @@
 ---
 name: pyscf-agent
-description: Prepare, execute, inspect and analyze quantum chemistry or model-Hamiltonian calculations with the PySCF Agent MCP tools. Use for existing Study status, active-space review, local or Slurm calculations, selected-case retries and checkpoint continuation through this agent.
+description: Prepare, run, review and analyze PySCF calculations and Studies with CAFES on this machine (local executor). For cluster runs, CAFES informs the method choice and a standalone PySCF script goes to the cluster's own HPC agent.
 ---
 
 # PySCF Agent
@@ -21,6 +21,16 @@ Use the user's language for discussion and explanations.
    existing calculation, use that identity rather than preparing it again.
    This version does not list all saved Studies; if its ID is absent, obtain
    it from the user or an existing saved report.
+
+## Cluster runs
+
+CAFES never submits to clusters. To run on a cluster, settle the method with
+`validate_task` and the Wiki resources, optionally run a small local test with
+CAFES, then write a **standalone PySCF** script. Do not reuse CAFES's generated
+`input-generated-pyscf*.py`, because it imports `pyscf_agent`. The script must
+export `OMP_NUM_THREADS` from the scheduler's CPU allocation. Submit and monitor
+it with the cluster's HPC agent tools, and compare against the local CAFES
+result when one exists.
 
 ## Study workflow
 
@@ -80,7 +90,7 @@ evidence. Explain observed failures and missing evidence directly.
 For an existing standalone Task, call `show_task(handle)` with its exact saved
 JobHandle. Compatible hosts render a task monitor with automatic refresh;
 other hosts return the same structured data. For a browser view, call
-`open_task_monitor(handle)` and open the returned URL in Codex. It uses the
+`open_task_monitor(handle)` and open the returned URL in the host's browser. It uses the
 configured executor, submits no work, and reconnects to the same Run on reload.
 `refresh_task_view` is app-only. Visible active views refresh every 15 seconds,
 pause when hidden, and stop at terminal status. These updates do not invoke an
@@ -99,7 +109,7 @@ may precede a running retry. `refresh_study_view` is the card's app-only data to
 For full Study interaction, call `open_workbench(study_id)`.
 It starts or reuses the existing local WebUI with the
 same Python environment, output root and executor as this MCP server. Open the
-returned `url` in Codex's browser using the available browser/open-panel tool,
+returned `url` in the host's browser using the available browser/open-panel tool,
 or provide it as a Markdown link. Omit the ID for the workbench home and saved
 Study list. Do not create a new Study merely to open an existing one.
 
