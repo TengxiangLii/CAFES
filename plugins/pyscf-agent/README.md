@@ -70,7 +70,7 @@ The plugin uses the supported Codex compatibility layout:
 ```text
 pyscf-agent/
   .codex-plugin/plugin.json
-  .mcp.json
+  .codex-mcp.json
   scripts/configure.py
   scripts/start-mcp.sh
   skills/pyscf-agent/SKILL.md

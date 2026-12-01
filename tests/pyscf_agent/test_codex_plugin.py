@@ -34,7 +34,7 @@ class CodexPluginLauncherTests(unittest.TestCase):
             runs = root / "runs with spaces; $(must-not-execute)"
             arguments = ['--work-dir', str(runs), '--executor', 'local']
             configure.write_configuration(config, arguments, python=str(python))
-            manifest = json.loads((cached / '.mcp.json').read_text())['mcpServers']['pyscf-agent']
+            manifest = json.loads((cached / '.codex-mcp.json').read_text())['mcpServers']['pyscf-agent']
             result = subprocess.run(
                 [str(cached / manifest['command']), '--help'],
                 cwd=cached, env={**os.environ, 'PYSCF_AGENT_CODEX_CONFIG': str(config)},
@@ -99,7 +99,7 @@ class CodexPluginNumericalTests(unittest.IsolatedAsyncioTestCase):
         from mcp import StdioServerParameters
         config = self.root / 'local configuration.sh'
         configure.write_configuration(config, ['--executor', 'local', '--work-dir', root], force=True)
-        server = json.loads((self.cached / '.mcp.json').read_text())['mcpServers']['pyscf-agent']
+        server = json.loads((self.cached / '.codex-mcp.json').read_text())['mcpServers']['pyscf-agent']
         return StdioServerParameters(
             command=str(self.cached / server['command']), cwd=str(self.cached),
             env={**os.environ, 'PYSCF_AGENT_CODEX_CONFIG': str(config),

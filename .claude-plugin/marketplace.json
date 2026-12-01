@@ -1,0 +1,14 @@
+{
+  "name": "cafes",
+  "owner": {
+    "name": "Tenghui Li",
+    "url": "https://github.com/lith0419"
+  },
+  "plugins": [
+    {
+      "name": "pyscf-agent",
+      "source": "./plugins/pyscf-agent",
+      "description": "Prepare, run, review and analyze PySCF calculations and Studies through CAFES."
+    }
+  ]
+}

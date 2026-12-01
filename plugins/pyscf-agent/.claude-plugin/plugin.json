@@ -1,0 +1,15 @@
+{
+  "name": "pyscf-agent",
+  "version": "0.1.0+codex.20260921025730",
+  "description": "Prepare, run, review and analyze PySCF calculations and Studies through CAFES.",
+  "author": {
+    "name": "Tenghui Li",
+    "url": "https://github.com/lith0419"
+  },
+  "license": "Apache-2.0",
+  "mcpServers": {
+    "cafes": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/start-mcp.sh"
+    }
+  }
+}
