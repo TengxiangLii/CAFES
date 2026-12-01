@@ -88,6 +88,30 @@ The agent returns a Study ID. Use that ID for status, collection, analysis,
 review and an authorized retry. A missing configuration produces an actionable
 startup error instead of starting in a plugin-cache output directory.
 
+## Install in Claude Code
+
+The repository root is also a Claude Code marketplace (`cafes`) whose plugin
+`pyscf-agent` declares one MCP server, `cafes`. It starts through
+`scripts/start-mcp.sh` and reads the same launch config as Codex, so run the
+configure step above first (use `--executor local`). Then:
+
+```sh
+claude plugin marketplace add /path/to/CAFES
+claude plugin install pyscf-agent@cafes
+```
+
+Inside a session, use `/plugin marketplace add ...` and `/plugin install ...`
+instead. Restart Claude Code afterwards. A directory marketplace runs the plugin
+from the checkout, so switching the checkout's branch changes the installed
+plugin.
+
+The Codex MCP file is `.codex-mcp.json`, not `.mcp.json`: Claude Code auto-loads
+a plugin-root `.mcp.json`, which would add a duplicate, broken server. Do not
+rename it back.
+
+CAFES here runs locally only. For cluster runs, write standalone PySCF and use
+the host's own HPC tooling, since CAFES's generated scripts import `pyscf_agent`.
+
 ## Open the workbench
 
 Ask: “Open this Study in the PySCF workbench.” Codex calls
